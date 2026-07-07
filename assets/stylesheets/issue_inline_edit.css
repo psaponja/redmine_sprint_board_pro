@@ -1,0 +1,14 @@
+/* Sprint Board Pro — inline-edit affordance on the issue show page.
+   Only the editable values get a pointer + dotted underline on hover;
+   the attribute rows themselves are untouched so they sit flush with
+   Estimated / Spent time. */
+.sbp-inline-fields .js-inline-edit-value {
+  cursor: pointer;
+}
+.sbp-inline-fields .js-inline-edit-value:hover {
+  text-decoration: underline dotted;
+}
+.sbp-inline-fields .js-inline-edit-control {
+  width: auto;
+  min-width: 6em;
+}

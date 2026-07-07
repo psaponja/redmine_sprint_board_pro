@@ -13,7 +13,8 @@ class SprintService
   # Returns { total: x, closed: y }
   def velocity_metrics
     total = @sprint.total_points.to_f
-    closed = @issues.select { |i| issue_closed_on_or_before?(i, @sprint.end_date) }
+    cutoff = @sprint.end_date || Date.current
+    closed = @issues.select { |i| issue_closed_on_or_before?(i, cutoff) }
                     .sum { |i| (i.story_points || 0).to_f }
     { total: total.round(2), closed: closed.round(2) }
   end
@@ -46,12 +47,14 @@ class SprintService
   # Returns array of { user_id:, user_name:, points: }
   def team_contribution
     closed_status_ids = closed_status_id_set
+    start_dt = @sprint.start_date ? @sprint.start_date.beginning_of_day : nil
+    end_dt   = @sprint.end_date ? @sprint.end_date.end_of_day : Time.current
     counts = Hash.new(0.0)
     @issues.each do |issue|
-      # find closure journal inside sprint range
+      # find closure journal inside sprint range (start optional; end defaults to now)
       closure_journal = issue.journals.detect do |j|
-        j.created_on && j.created_on >= @sprint.start_date.beginning_of_day &&
-          j.created_on <= @sprint.end_date.end_of_day &&
+        j.created_on && (start_dt.nil? || j.created_on >= start_dt) &&
+          j.created_on <= end_dt &&
           j.details.any? { |d| d.prop_key == 'status_id' && closed_status_ids.include?(d.value.to_i) }
       end
       next unless closure_journal
@@ -132,6 +135,7 @@ class SprintService
 
   # Determine status id for an issue on a given day (based on journal history)
   def status_id_for_issue_on_date(issue, day)
+    return issue.status_id unless day
     # find the latest journal up to day that changed status
     j = issue.journals.select { |jj| jj.created_on && jj.created_on <= day.end_of_day }.reverse.find do |jj|
       jj.details.any? { |d| d.prop_key == 'status_id' }

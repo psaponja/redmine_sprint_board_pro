@@ -2,6 +2,8 @@
 
 `redmine_sprint_board_pro` is a powerful plugin for Redmine that brings Agile project management features like Sprint Planning, Trello-style Agile Boards, Burndown Charts, Smart Backlog Suggestions, and more.
 
+> **Credits:** Forked from [redmine_sprint_board_pro](https://github.com/railsfactory-sivamanikandan/redmine_sprint_board_pro) by Sivamanikandan (RailsFactory).
+
 ---
 
 ## ✨ Features
@@ -26,7 +28,7 @@
 
 ```bash
 cd /path/to/redmine/plugins
-git clone https://github.com/railsfactory-sivamanikandan/redmine_sprint_board_pro.git
+git clone https://github.com/psaponja/redmine_sprint_board_pro.git
 ```
 
 ## Install dependencies

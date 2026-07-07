@@ -3,17 +3,17 @@ Rails.application.config.assets.paths << File.expand_path('../assets/javascripts
 
 Redmine::Plugin.register :redmine_sprint_board_pro do
   name 'Redmine Sprint Board Pro plugin'
-  author 'Sivamanikandan'
+  author 'MMV'
   description 'Redmine Sprint Board Pro plugin is a powerful plugin for Redmine that brings Agile project management features like Sprint Planning, Trello-style Agile Boards, Burndown Charts, Smart Backlog Suggestions, and more.'
   version '0.0.1'
-  url 'https://github.com/railsfactory-sivamanikandan/redmine_sprint_board_pro.git'
-  author_url 'https://github.com/railsfactory-sivamanikandan/redmine_sprint_board_pro.git'
+  url 'https://github.com/psaponja/redmine_sprint_board_pro.git'
+  author_url 'https://github.com/psaponja/redmine_sprint_board_pro.git'
 
   requires_redmine version_or_higher: '5.0.0'
 
   project_module :agile_board do
     permission :view_agile_board, { agile_board: [:index] }, public: true
-    permission :edit_agile_board, { agile_board: [:update_status] }
+    permission :edit_agile_board, { agile_board: [:update_status, :update_issue, :update_sprint] }
     permission :manage_sprints, { sprints: [:new, :create, :index, :edit, :update, :destroy, :show] }
   end
 

@@ -1,7 +1,6 @@
 .agile-board-container {
   padding: 20px;
   background: #f8f9fa;
-  min-height: 100vh;
 }
 
 .agile-board-header {
@@ -1050,3 +1049,131 @@ body.modal-open {
     width: 100%;
   }
 }
+
+/* =====================================================================
+   Agile Board redesign (board area) — design port.
+   Scoped under .agile-board-container (higher specificity overrides the
+   legacy .status-column / .card / .card-list rules above).
+   Does NOT touch site chrome (#top-menu/#header/#main-menu/body).
+   ===================================================================== */
+.agile-board-container {
+  padding: 16px 20px 30px;
+  background: hsla(var(--hue), var(--saturation), 97%, 1);
+}
+.agile-board-container .agile-toolbar-form { margin: 0; }
+
+/* sprint bar */
+.agile-board-container .sprint-bar { display:flex; align-items:center; background:#fff; border:1px solid var(--border); border-radius:6px; padding:14px 20px; margin-bottom:16px; gap:14px; flex-wrap:wrap; }
+.agile-board-container .sprint-bar label { font-size:13px; font-weight:700; color:var(--text-2); }
+.agile-board-container .sprint-bar select { font-size:13px; padding:7px 30px 7px 12px; border:1px solid var(--border-strong); border-radius:4px; background:#fff; color:var(--text-1); }
+.agile-board-container .sprint-bar .new-sprint { margin-left:auto; color:var(--teal); font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; text-decoration:none; }
+.agile-board-container .spillover-controls { margin-left:8px; }
+
+/* toolbar */
+.agile-board-container .toolbar { background:#fff; border:1px solid var(--border); border-radius:8px; margin-bottom:18px; }
+.agile-board-container .tb-head { display:flex; align-items:center; gap:12px; padding:13px 18px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.agile-board-container .tb-title { color:var(--teal); font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+.agile-board-container .tb-title svg { width:15px; height:15px; }
+.agile-board-container .tb-actions { margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.agile-board-container .saved-query-select { font-size:12px; }
+.agile-board-container .tb-btn { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:7px 13px; border-radius:6px; border:1px solid transparent; cursor:pointer; text-decoration:none; background:none; font-family:inherit; }
+.agile-board-container .tb-btn svg { width:14px; height:14px; }
+.agile-board-container .tb-btn.primary { background:var(--teal); color:#fff; }
+.agile-board-container .tb-btn.primary:hover { filter:brightness(1.06); }
+.agile-board-container .tb-btn.ghost { color:var(--text-2); border-color:var(--border-strong); }
+.agile-board-container .tb-btn.ghost:hover { border-color:var(--text-3); }
+.agile-board-container .tb-btn.danger { color:var(--red); }
+.agile-board-container .tb-btn.danger:hover { background:#fdecec; }
+.agile-board-container .tb-btn.small { padding:5px 10px; font-size:11px; }
+
+/* save-view section */
+.agile-board-container .query-save-section { padding:14px 18px; border-bottom:1px solid var(--border); }
+.agile-board-container .query-save-section p { margin:6px 0; }
+
+/* filter chips */
+.agile-board-container .chips { display:flex; flex-wrap:wrap; gap:8px; padding:14px 18px; }
+.agile-board-container .chip { position:relative; display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--border-strong); border-radius:999px; padding:6px 7px 6px 14px; font-size:12.5px; color:var(--text-1); cursor:pointer; white-space:nowrap; transition:border-color .15s, box-shadow .15s; }
+.agile-board-container .chip:hover { border-color:var(--teal); box-shadow:0 1px 4px rgba(10,158,147,.12); }
+.agile-board-container .chip.active { border-color:var(--teal); background:#f0fbfa; }
+.agile-board-container .chip .k { color:var(--text-3); font-weight:600; }
+.agile-board-container .chip .v { font-weight:700; }
+.agile-board-container .chip .car { color:var(--text-3); font-size:10px; }
+.agile-board-container .chip .cx { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; color:var(--text-3); font-size:14px; line-height:1; }
+.agile-board-container .chip .cx:hover { background:var(--surface); color:var(--red); }
+.agile-board-container .chip.add { border-style:dashed; border-color:var(--teal); color:var(--teal); font-weight:700; padding:6px 15px; }
+
+/* chip value popover */
+.agile-board-container .chip-pop { position:absolute; z-index:40; top:calc(100% + 7px); left:0; background:#fff; border:1px solid var(--border-strong); border-radius:9px; box-shadow:0 10px 30px rgba(20,30,60,.16); padding:12px; max-height:280px; overflow:auto; min-width:210px; }
+.agile-board-container .chip-pop label { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-1); padding:4px 0; cursor:pointer; }
+.agile-board-container .chip-pop .sp-row { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.agile-board-container .chip-pop .sp-row select,
+.agile-board-container .chip-pop input { font-size:12px; padding:5px 8px; border:1px solid var(--border-strong); border-radius:5px; background:#fff; color:var(--text-1); }
+.agile-board-container .chip-pop input { width:72px; }
+
+/* toolbar foot: display fields / group by / sort */
+.agile-board-container .tb-foot { display:flex; align-items:center; gap:22px; flex-wrap:wrap; padding:14px 18px; border-top:1px solid var(--border); }
+.agile-board-container .tb-inline { display:flex; align-items:center; gap:10px; }
+.agile-board-container .tb-inline .lbl { font-size:12px; font-weight:700; color:var(--text-2); }
+.agile-board-container select.rm2 { font-size:13px; padding:6px 30px 6px 12px; border:1px solid var(--border-strong); border-radius:6px; background:#fff; color:var(--text-1); }
+
+/* display-fields dropdown */
+.agile-board-container details.dd { position:relative; }
+.agile-board-container details.dd > summary { list-style:none; display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--text-1); border:1px solid var(--border-strong); border-radius:6px; padding:7px 13px; background:#fff; }
+.agile-board-container details.dd > summary::-webkit-details-marker { display:none; }
+.agile-board-container details.dd > summary .cnt { background:var(--teal); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:1px 8px; }
+.agile-board-container details.dd > summary .car { color:var(--text-3); font-size:10px; }
+.agile-board-container details.dd[open] > summary { border-color:var(--teal); }
+.agile-board-container .dd-pop { position:absolute; z-index:30; top:calc(100% + 7px); left:0; background:#fff; border:1px solid var(--border-strong); border-radius:9px; box-shadow:0 10px 30px rgba(20,30,60,.16); padding:14px; width:300px; }
+.agile-board-container .dd-pop .pop-h { font-size:11px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--text-3); margin-bottom:11px; }
+.agile-board-container .field-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.agile-board-container .fchip { font-size:12px; padding:6px 12px; border-radius:999px; border:1px solid var(--border-strong); color:var(--text-2); background:#fff; cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:6px; transition:all .12s; }
+.agile-board-container .fchip:hover { border-color:var(--teal); }
+.agile-board-container .fchip.on { background:var(--teal); border-color:var(--teal); color:#fff; }
+.agile-board-container .fchip .tick { display:none; font-size:11px; }
+.agile-board-container .fchip.on .tick { display:inline; }
+.agile-board-container .dd-foot { margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
+
+/* sort chips */
+.agile-board-container .sort-chips { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.agile-board-container .sort-chip { display:inline-flex; align-items:center; gap:8px; background:var(--blue-soft); border:1px solid #cfe0f8; color:var(--text-1); border-radius:6px; padding:6px 12px; font-size:12.5px; font-weight:600; }
+.agile-board-container .sort-chip .dir { color:var(--teal); font-weight:800; cursor:pointer; }
+.agile-board-container .sort-chip .cx { color:var(--text-3); cursor:pointer; font-size:14px; line-height:1; }
+.agile-board-container .sort-chip .cx:hover { color:var(--red); }
+.agile-board-container .sort-chip.add { background:#fff; border-style:dashed; border-color:var(--teal); color:var(--teal); cursor:pointer; font-weight:700; }
+
+/* kanban — overrides legacy .status-column/.card via higher specificity */
+.agile-board-container .board { display:flex; gap:14px; overflow-x:auto; padding:4px 0 24px; align-items:flex-start; }
+.agile-board-container .col.status-column { flex:0 0 230px; background:transparent; border:0; border-radius:0; min-width:0; max-width:none; min-height:0; box-shadow:none; padding:0; margin:0; }
+.agile-board-container .col-head { background:#e9edf4; color:var(--text-2); font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; text-align:center; padding:13px 8px; border:1px solid #dbe1ec; border-bottom:0; border-radius:8px 8px 0 0; }
+.agile-board-container .col-head .cnt { color:var(--text-3); font-weight:700; }
+.agile-board-container .col-body.card-list { background:#eef1f7; border:1px solid #dbe1ec; border-top:0; border-radius:0 0 8px 8px; min-height:460px; padding:12px; display:flex; flex-direction:column; gap:12px; }
+
+.agile-board-container .kcard.card { background:#fff; border:1px solid var(--border); border-left:3px solid var(--tc, var(--blue)); border-radius:6px; padding:12px 13px; box-shadow:0 1px 2px rgba(20,30,60,.06); transition:box-shadow .15s, border-color .15s; cursor:grab; transform:none !important; }
+.agile-board-container .kcard.card:hover { box-shadow:0 4px 14px rgba(20,30,60,.12); transform:none !important; }
+.agile-board-container .kc-top { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+.agile-board-container .kc-tr { font-size:9.5px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; padding:2px 7px; border-radius:3px; background:var(--tc-soft, var(--blue-soft)); color:var(--tc, var(--blue)); }
+.agile-board-container .kc-id { font-size:12px; font-weight:700; color:var(--blue); }
+.agile-board-container .kc-id a { color:inherit; text-decoration:none; }
+.agile-board-container .kc-pts { margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--text-2); }
+.agile-board-container .kc-pts svg { width:14px; height:14px; color:var(--text-3); }
+.agile-board-container .kc-sub { font-size:13px; font-weight:700; color:var(--text-1); line-height:1.35; margin-bottom:9px; }
+.agile-board-container .kc-sub a { color:inherit; text-decoration:none; }
+.agile-board-container .kc-meta { font-size:12px; color:var(--text-3); line-height:1.6; }
+.agile-board-container .kc-meta b { color:var(--text-2); font-weight:700; }
+.agile-board-container .kc-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+.agile-board-container .kc-tag { font-size:10.5px; background:var(--surface); color:var(--text-2); border-radius:4px; padding:2px 7px; }
+
+/* drag state — Sortable toggles these on .status-column */
+.agile-board-container .col.status-column.allowed-drop .col-body { background:#e3f5ef; border-color:var(--green); }
+.agile-board-container .col.status-column.not-allowed-drop .col-body { background:#fdecec; border-color:var(--red); }
+.agile-board-container .kcard.card.sortable-ghost { opacity:.4; }
+.agile-board-container .kcard.card.sortable-chosen { cursor:grabbing; box-shadow:0 6px 18px rgba(20,30,60,.2); }
+
+/* empty state */
+.agile-board-container .empty-state { flex:1; text-align:center; padding:50px 20px; color:var(--text-3); }
+.agile-board-container .empty-state h3 { color:var(--text-2); }
+
+/* group-by subgroup headers within a column */
+.agile-board-container .kc-group { font-size:10.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--text-2); margin:6px 2px 4px; padding-bottom:3px; border-bottom:1px dashed var(--border-strong); }
+.agile-board-container .kc-group:first-child { margin-top:0; }
+.agile-board-container .kc-group .kc-gcnt { color:var(--text-3); font-weight:700; }

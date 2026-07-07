@@ -27,6 +27,7 @@ class DifficultyAnalyticsService
   def burndown_by_difficulty
     start_date = @sprint.start_date
     end_date = @sprint.end_date
+    return [] unless start_date && end_date
     days = (start_date..end_date).to_a
 
     all_difficulties.map do |diff|

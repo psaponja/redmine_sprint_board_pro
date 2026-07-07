@@ -1,22 +1,41 @@
-<% if @project.module_enabled?(:agile_board) && @issue.respond_to?(:sprint) || @issue.respond_to?(:story_points) %>
-  <hr/>
-  <div class="splitcontent">
+<%
+  agile_fields = @project.module_enabled?(:agile_board) && (@issue.respond_to?(:sprint) || @issue.respond_to?(:story_points))
+  editable = agile_fields && User.current.allowed_to?(:edit_agile_board, @project)
+  sprint_options = @project.sprints.map { |s| [s.id, s.name] }
+  difficulty_options = [%w[easy Easy], %w[medium Medium], %w[hard Hard]]
+%>
+<% if agile_fields %>
+  <div class="splitcontent sbp-inline-fields" id="sbp-issue-fields"
+       data-issue-id="<%= @issue.id %>"
+       data-project-id="<%= @project.id %>"
+       data-lock-version="<%= @issue.lock_version %>">
     <div class="splitcontentleft">
       <div class="sprint attribute">
         <div class="label">Sprint:</div>
-        <div class="value">
-          <%= @issue.sprint.present? ? (link_to @issue.sprint.name, project_sprint_path(@project, @issue.sprint)) : 'Not assigned'%>
+        <div class="value <%= 'js-inline-edit-value' if editable %>"
+             data-field="sprint_id"
+             data-type="select"
+             data-value="<%= @issue.sprint_id %>"
+             data-options="<%= sprint_options.to_json %>">
+          <%= @issue.sprint.present? ? link_to(@issue.sprint.name, project_sprint_path(@project, @issue.sprint)) : 'Not assigned' %>
         </div>
       </div>
       <div class="story_points attribute">
         <div class="label">Story Points:</div>
-        <div class="value">
+        <div class="value <%= 'js-inline-edit-value' if editable %>"
+             data-field="story_points"
+             data-type="number"
+             data-value="<%= @issue.story_points %>">
           <%= @issue.story_points || '-' %>
         </div>
       </div>
       <div class="difficulty attribute">
         <div class="label">Difficulty:</div>
-        <div class="value">
+        <div class="value <%= 'js-inline-edit-value' if editable %>"
+             data-field="difficulty"
+             data-type="select"
+             data-value="<%= @issue.difficulty %>"
+             data-options="<%= difficulty_options.to_json %>">
           <%= @issue.difficulty ? @issue.difficulty.capitalize : '-' %>
         </div>
       </div>
@@ -37,4 +56,9 @@
       </div>
     </div>
   </div>
+<% end %>
+
+<% if editable %>
+  <%= stylesheet_link_tag 'issue_inline_edit', plugin: 'redmine_sprint_board_pro' %>
+  <%= javascript_include_tag 'issue_inline_edit', plugin: 'redmine_sprint_board_pro' %>
 <% end %>

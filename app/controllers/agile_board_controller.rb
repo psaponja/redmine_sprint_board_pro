@@ -96,16 +96,19 @@ class AgileBoardController < ApplicationController
 
     @issue.status_id = params[:status_id] if params[:status_id].present? && @issue.status_id.to_s != params[:status_id].to_s
     @issue.board_position = params[:board_position] if params[:board_position].present?
+    @issue.sprint_id    = params[:sprint_id].presence    if params.key?(:sprint_id)
+    @issue.story_points = params[:story_points].presence if params.key?(:story_points)
+    @issue.difficulty   = params[:difficulty].presence   if params.key?(:difficulty)
 
     if @issue.changed?
       @issue.lock_version = params[:lock_version] if params[:lock_version]
       if @issue.save
-        render json: { success: true, lock_version: @issue.lock_version }
+        render json: issue_update_json
       else
         render json: { error: @issue.errors.full_messages.join(", ") }, status: :unprocessable_entity
       end
     else
-      render json: { success: true, lock_version: @issue.lock_version }
+      render json: issue_update_json
     end
   end
 
@@ -136,6 +139,17 @@ class AgileBoardController < ApplicationController
   end
 
   private
+
+  def issue_update_json
+    {
+      success: true,
+      lock_version: @issue.lock_version,
+      sprint_id: @issue.sprint_id,
+      sprint_name: @issue.sprint&.name,
+      story_points: @issue.story_points,
+      difficulty: @issue.difficulty
+    }
+  end
 
   def find_project
     @project = Project.find(params[:project_id])
